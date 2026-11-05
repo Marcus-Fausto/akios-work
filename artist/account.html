@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account – Akiostic Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="css/artist.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body data-page="account">
+<main>
+<div class="acc">
+  <aside class="accnav" aria-label="Settings"><a href="#account">◔ Account</a><hr><a href="#language">🌐 Language</a><hr><a href="#logout">⇥ Log out</a></aside>
+  <div class="accmain">
+    <h1 id="account">Account</h1>
+    <div class="row"><label>E-mail:<input id="em" type="email" readonly></label></div>
+    <div class="row"><label>Apple:<input id="ap" type="email" placeholder="name@domain.com"></label></div>
+    <h3>Change Password</h3>
+    <div class="row"><label>Current:<input id="cp" type="password" autocomplete="current-password"></label></div>
+    <div class="row"><label>New:<input id="np" type="password" autocomplete="new-password"></label></div>
+    <div class="row"><label>Confirm:<input id="cf" type="password" autocomplete="new-password"></label></div>
+    <div class="actions"><button class="confirm" id="chg">Change</button></div>
+    <p class="msg" id="pmsg" role="status"></p>
+    <hr><h1 id="language">Language</h1>
+    <div class="row"><label>Language:<select id="lang"><option>English</option><option>Filipino</option></select></label></div>
+    <hr><h1 id="logout">Log Out</h1>
+    <p class="center">Are you sure you want to log out?</p>
+    <p class="center"><button class="danger" id="out">LOG OUT</button></p>
+  </div>
+</div>
+</main>
+<script src="../js/data.js"></script>
+<script src="js/artist.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
