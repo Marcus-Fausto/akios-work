@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AKIOSTIC: dev server + open browser",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "serverReadyAction": {
+        "pattern": "- Local:.*",
+        "uriFormat": "http://localhost:3000",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "AKIOSTIC: debug server-side (breakpoints in API routes)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx next dev -p 3000 --inspect",
+      "serverReadyAction": {
+        "pattern": "- Local:.*",
+        "uriFormat": "http://localhost:3000",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

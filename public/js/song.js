@@ -1,0 +1,71 @@
+/* Song page: ?id= picks the song, ?tab=reviews opens Reviews. Reviews live on the backend. */
+import { $, P, art, fmt, album, esc, me, loginNext, SONGS } from "./app.js";
+
+const T = SONGS.find((s) => s.id === +P.get("id")) || SONGS[0], AL = album(T.album), tab = P.get("tab") === "reviews" ? "reviews" : "lyrics";
+const ctx = () => SONGS.filter((s) => s.album === AL.id);
+window.ctx = ctx;
+document.title = T.title + " – Akiostic";
+const when = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+function shell() {
+  $("side").innerHTML = `${art(AL)}<h3>${AL.name}</h3>` + ctx().map((x) => `<a href="song.html?id=${x.id}&tab=${tab}" class="${x.id === T.id ? "on" : ""}"><span>${x.title}</span><span>${fmt(x.dur)}</span></a>`).join("");
+  $("tabs").innerHTML = ["lyrics", "reviews"].map((k) => `<a href="song.html?id=${T.id}&tab=${k}" class="${k === tab ? "on" : ""}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("");
+}
+
+function lyricsTab() {
+  $("body").innerHTML = `<div class="body"><pre>${esc(T.lyrics).replace(/\[(.*?)\]/g, "<b>[$1]</b>")}</pre></div>`;
+}
+
+function reviewForm(own) {
+  if (!me) return `<p class="empty">Want to rate this song? <a href="${loginNext()}">Log in or create a listener account</a> to post a review.</p>`;
+  return `<b style="margin:0">${own ? "Update your review" : "Rate this song"}</b>
+  <select id="rs">${[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => `<option ${own && own.rating === n ? "selected" : ""}>${n}</option>`).join("")}</select>
+  <textarea id="rt" rows="3" placeholder="Write a short review">${own ? esc(own.text) : ""}</textarea>
+  <div class="revbtns"><button class="btn" id="rsub">${own ? "Update review" : "Post review"}</button>${own ? '<button class="btn del" id="rdel">Delete</button>' : ""}</div>
+  <p class="msg" id="rmsg" role="status"></p>`;
+}
+
+async function reviewsTab() {
+  $("body").innerHTML = `<div class="body rev">Loading reviews…</div>`;
+  let d;
+  try {
+    d = await fetch(`/api/songs/${T.id}/reviews`, { cache: "no-store" }).then((r) => r.json());
+  } catch (e) {
+    $("body").innerHTML = `<div class="body rev"><p class="empty">Could not load reviews. Is the server up?</p></div>`; return;
+  }
+  const own = d.reviews.find((x) => x.mine) || null;
+  $("body").innerHTML = `<div class="body rev">
+    <p class="avg">${d.count ? `Listener rating <b>${d.avg}/10</b> · ${d.count} review${d.count === 1 ? "" : "s"}` : "No listener ratings yet"}</p>
+    ${reviewForm(own)}
+    ${d.reviews.map((x) => `<div class="rv"><div class="rvh"><strong>${x.rating}/10</strong> <b>${esc(x.username)}</b>${x.mine ? ' <small class="you">you</small>' : ""}<small class="when">${when(x.createdAt)}</small></div>${x.text ? `<p>${esc(x.text)}</p>` : '<p class="mute">(no comment)</p>'}</div>`).join("") || '<p class="empty">No reviews yet. Be the first.</p>'}
+  </div>`;
+  if (!me) return;
+  const sub = $("rsub");
+  if (sub) sub.onclick = async () => {
+    $("rmsg").textContent = "";
+    try {
+      const r = await fetch(`/api/songs/${T.id}/reviews`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: +$("rs").value, text: $("rt").value }),
+      });
+      const res = await r.json();
+      if (!r.ok) throw new Error(res.error || "Could not post the review.");
+      reviewsTab();
+    } catch (e) { $("rmsg").textContent = e.message }
+  };
+  const del = $("rdel");
+  if (del && own) del.onclick = async () => {
+    if (!confirm("Delete your review?")) return;
+    const r = await fetch(`/api/reviews/${own.id}`, { method: "DELETE" });
+    if (r.ok) reviewsTab(); else $("rmsg").textContent = "Could not delete the review.";
+  };
+}
+
+async function render() {
+  shell();
+  if (tab === "lyrics") return lyricsTab();
+  await reviewsTab();
+}
+window.render = () => { tab === "lyrics" ? render() : reviewsTab() };
+render();

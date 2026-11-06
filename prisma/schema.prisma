@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  username  String
+  password  String
+  role      String    @default("LISTENER") // LISTENER | ARTIST
+  createdAt DateTime  @default(now())
+  sessions  Session[]
+  likes     Like[]
+  reviews   Review[]
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Album {
+  id    Int     @id
+  name  String
+  genre String  @default("Genre")
+  date  String
+  score Int     @default(0)
+  desc  String  @default("")
+  cover String?
+  songs Song[]
+}
+
+model Song {
+  id        Int     @id
+  albumId   Int?
+  title     String
+  date      String
+  dur       Int     @default(180)
+  lyrics    String  @default("")
+  genre     String  @default("")
+  desc      String  @default("")
+  likes     Int     @default(0)
+  cover     String?
+  src       String?
+  fileName  String?
+  album     Album?  @relation(fields: [albumId], references: [id], onDelete: SetNull)
+  likesFrom Like[]
+  reviews   Review[]
+}
+
+model Like {
+  userId    Int
+  songId    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  song      Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@id([userId, songId])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  songId    Int
+  rating    Int
+  text      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  song      Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, songId])
+}
+
+model NewsPost {
+  id    Int    @id
+  type  String
+  title String
+  body  String @default("")
+}
+
+model Setting {
+  key   String @id
+  value String @default("")
+}
