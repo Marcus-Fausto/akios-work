@@ -1,6 +1,0 @@
-/* Album detail page */
-.head{display:flex;gap:20px;align-items:flex-end;margin-bottom:26px}
-.head .ph{width:190px;height:190px;flex:none}
-.head h1{font-size:2.8rem;margin:0}
-.head .stats{margin-top:14px;font-size:.9rem}
-@media(max-width:860px){.head{flex-direction:column;align-items:flex-start}.head h1{font-size:2rem}}

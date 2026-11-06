@@ -1,5 +1,0 @@
-/* Albums page */
-.sub{font-size:1.1rem}
-.rank{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
-@media(max-width:860px){.rank{grid-template-columns:1fr}}
-.rank>div{display:flex;gap:8px;align-items:flex-start}.rank>div>b{font-size:2.6rem;line-height:1}.rank .card{flex:1}
