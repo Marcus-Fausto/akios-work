@@ -1,25 +1,182 @@
 /* Song page: album track list, Lyrics and Reviews tabs */
-.sp{display:grid;grid-template-columns:200px 1fr;gap:12px;max-width:900px}
-.side{background:#141b2c;border-radius:8px;padding:12px;align-self:start}
-.side .ph{width:100%;aspect-ratio:1;margin-bottom:6px}.side h3{text-align:center;margin-bottom:10px;color:#fff}
-.side a{display:flex;justify-content:space-between;background:#1b2436;color:#eef2f9;padding:5px 6px;font-weight:700;font-size:.75rem;margin-bottom:6px;text-decoration:none}
-.side a.on{background:#3d7eff;color:#fff}
-.tabs{background:var(--panel);padding:6px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.tabs a{padding:6px;border-radius:4px;background:var(--bar);font-weight:600;text-align:center;text-decoration:none}.tabs .on{background:var(--dark);color:#fff}
-.body{background:var(--row);border-radius:8px;padding:14px;line-height:1.5;min-height:300px}
-.body pre{font:inherit;white-space:pre-wrap}.body b{display:block;margin-top:12px}
-.rev select,.rev textarea{font:inherit;width:100%;margin:6px 0;padding:6px;background:#141b2c;color:#eef2f9;border:1px solid #3a4660;border-radius:6px}
-.rev .btn{background:var(--dark);color:#fff;padding:8px 16px;border-radius:4px}
-.rev .btn.del{background:#3a2333;color:#ff9db1}
-.revbtns{display:flex;gap:8px}
-.rev .msg{min-height:1.2em;font-size:.8rem;color:var(--mute)}
-.rev .msg:empty{display:none}
-.avg{color:var(--mute);font-size:.85rem;margin-bottom:8px}.avg b{color:#fff;font-size:1rem}
-.rv{background:#243048;padding:8px;border-radius:4px;margin-top:8px}
-.rv p{font-size:.9rem;margin-top:4px}
-.rvh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.rvh strong{color:var(--accent);font-size:1rem}
-.rvh b{font-size:.8rem}
-.rvh .you{background:var(--accent);color:#fff;border-radius:99px;padding:0 7px;font-size:.65rem;font-weight:700}
-.rvh .when{margin-left:auto;color:var(--mute);font-size:.7rem}
-@media(max-width:860px){.sp{grid-template-columns:1fr}}
+.sp {
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:12px;
+    max-width:900px;
+}
+
+.side {
+    background:#141b2c;
+    border-radius:8px;
+    padding:12px;
+    align-self:start;
+}
+
+.side .ph {
+    width:100%;
+    aspect-ratio:1;
+    margin-bottom:6px;
+}
+
+.side h3 {
+    text-align:center;
+    margin-bottom:10px;
+    color:#fff;
+}
+
+.side a {
+    display:flex;
+    justify-content:space-between;
+    background:#1b2436;
+    color:#eef2f9;
+    padding:5px 6px;
+    font-weight:700;
+    font-size:.75rem;
+    margin-bottom:6px;
+    text-decoration:none;
+}
+
+.side a.on{
+    background:#3d7eff;
+    color:#fff;
+}
+
+.tabs{
+    background:var(--panel);
+    padding:6px;
+    border-radius:8px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-bottom:8px;
+}
+
+.tabs a{
+    padding:6px;
+    border-radius:4px;
+    background:var(--bar);
+    font-weight:600;
+    text-align:center;
+    text-decoration:none;
+}
+
+.tabs .on{
+    background:var(--dark);
+    color:#fff;
+}
+
+.body{
+    background:var(--row);
+    border-radius:8px;
+    padding:14px;
+    line-height:1.5;
+    min-height:300px;
+}
+
+.body pre{
+    font:inherit;
+    white-space:pre-wrap;
+}
+
+.body b{
+    display:block;
+    margin-top:12px;
+}
+
+.rev select,.rev textarea {
+    font:inherit;
+    width:100%;
+    margin:6px 0;
+    padding:6px;
+    background:#141b2c;
+    color:#eef2f9;
+    border:1px solid #3a4660;
+    border-radius:6px;
+}
+
+.rev .btn {
+    background:var(--dark);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:4px;
+}
+
+.rev .btn.del {
+    background:#3a2333;
+    color:#ff9db1;
+}
+
+.revbtns {
+    display:flex;
+    gap:8px;
+}
+
+.rev .msg{
+    min-height:1.2em;
+    font-size:.8rem;
+    color:var(--mute);
+}
+
+.rev .msg:empty{
+    display:none;
+}
+
+.avg {
+    color:var(--mute);
+    font-size:.85rem;
+    margin-bottom:8px;
+}
+
+.avg b {
+    color:#fff;
+    font-size:1rem;
+}
+
+.rv {
+    background:#243048;
+    padding:8px;
+    border-radius:4px;
+    margin-top:8px;
+}
+
+.rv p {
+    font-size:.9rem;
+    margin-top:4px;
+}
+
+.rvh {
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    flex-wrap:wrap;
+}
+
+.rvh strong {
+    color:var(--accent);
+    font-size:1rem;
+}
+
+.rvh b {
+    font-size:.8rem;
+}
+
+.rvh .you {
+    background:var(--accent);
+    color:#fff;
+    border-radius:99px;
+    padding:0 7px;
+    font-size:.65rem;
+    font-weight:700;
+}
+
+.rvh .when {
+    margin-left:auto;
+    color:var(--mute);
+    font-size:.7rem;}
+
+@media(max-width:860px) {
+    .sp {
+        grid-template-columns:1fr;
+    }
+}
