@@ -47,7 +47,7 @@ const IC = { search: icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.
 const page = document.body.dataset.page, hash = location.hash.slice(1);
 const here = { "album-form": "albums", "song-form": "songs" }[page] || (page === "home" && hash ? hash : page);
 const NAV = [["account.html", "account", "◔", "Account & Settings"], ["home.html", "home", "⌂", "Home"], ["albums.html", "albums", "▤", "Edit Albums"], ["songs.html", "songs", "♫", "Edit Songs"], 0, ["home.html#favorites", "favorites", "♡", "Favorites"], ["home.html#announcements", "announcements", IC.megaphone, "Announcements"], ["home.html#news", "news", "▦", "News"], ["home.html#about", "about", "ⓘ", "About"]];
-document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="home.html"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#111"/><ellipse cx="22" cy="27" rx="12" ry="10" fill="#fff" opacity=".9"/><circle cx="18" cy="26" r="2.4" fill="#111"/><circle cx="26" cy="26" r="2.4" fill="#111"/><path d="M12 14l5 5M30 12l-3 6" stroke="#fff" stroke-width="2"/></svg>AKIOSTIC</a>
+document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="home.html"><img src="/logo.svg" alt="">AKIOSTIC</a>
 <form class="search" action="songs.html"><input name="q" type="search" placeholder="Search your songs" aria-label="Search"><button aria-label="Search">${IC.search}</button></form><button id="menu" aria-label="Menu">☰</button></header>
 <nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
 const pref = ls("ak.anav"); document.body.classList.toggle("nav-open", pref ? pref === "1" : innerWidth > 860);

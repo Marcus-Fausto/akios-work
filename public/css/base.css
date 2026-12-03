@@ -64,10 +64,13 @@ header {
     font:600 2rem "Source Serif 4",Georgia,serif;
 }
 
-.brand svg {
+.brand img {
     width:44px;
     height:44px;
+    border-radius:50%;
+    object-fit:cover;
 }
+
 .search {
     flex:0 1 380px;
     margin:0 auto;
@@ -473,7 +476,7 @@ nav a,.card .meta,tr.song td{
     .brand {
         font-size:1.4rem;
     }
-    .brand svg {
+    .brand img {
         width:34px;
         height:34px;
     }
