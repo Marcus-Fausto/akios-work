@@ -152,27 +152,30 @@
 
 @media(max-width:860px){
     .top,.cols,.cols2 {
-        grid-template-columns:1fr
+        grid-template-columns:1fr;
     }
     .who {
-        padding-right:0
+        padding-right:0;
     }
     .top>div:last-child {
         border-left:0;
-        padding-left:0
+        padding-left:0;
+    }
+    .cols {
+        row-gap:44px;
     }
     .cols>div:first-child {
-        padding-right:0
+        padding-right:0;
     }
     .cols>div:last-child {
         border-left:0;
-        padding-left:0
+        padding-left:0;
     }
     .about p,.about h3 {
-        margin-left:0
+        margin-left:0;
     }
     .connect {
         margin-left:0;
-        grid-template-columns:repeat(2,1fr)
+        grid-template-columns:repeat(2,1fr);
     }
 }

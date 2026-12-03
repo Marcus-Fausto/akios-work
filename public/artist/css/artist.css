@@ -385,6 +385,10 @@ td .ib {
 @media(max-width:860px) {
     .top,.cols,.cols2 {
         grid-template-columns:1fr;
+        row-gap:44px;
+    }
+    .cols {
+        row-gap:44px;
     }
     .who {
         padding-right:0;
