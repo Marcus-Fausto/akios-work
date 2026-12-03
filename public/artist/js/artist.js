@@ -50,6 +50,15 @@ const NAV = [["account.html", "account", "◔", "Account & Settings"], ["home.ht
 document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="home.html"><img src="/logo.svg" alt="">AKIOSTIC</a>
 <form class="search" action="songs.html"><input name="q" type="search" placeholder="Search your songs" aria-label="Search"><button aria-label="Search">${IC.search}</button></form><button id="menu" aria-label="Menu">☰</button></header>
 <nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
+window.addEventListener("hashchange", () => {
+  if (page !== "home") return;
+  const h = location.hash.slice(1) || "home";
+  document.querySelectorAll("nav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    const key = href.includes("#") ? href.split("#")[1] : href === "home.html" ? "home" : "";
+    a.classList.toggle("on", key === h);
+  });
+});
 const pref = ls("ak.anav"); document.body.classList.toggle("nav-open", pref ? pref === "1" : innerWidth > 860);
 $("menu").onclick = () => ls("ak.anav", document.body.classList.toggle("nav-open") ? "1" : "0");
 

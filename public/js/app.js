@@ -27,6 +27,15 @@ document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="i
 document.body.insertAdjacentHTML("beforeend", `<footer><div class="np"><div class="ph" id="npc"></div><div><b id="npt"></b><small id="npa"></small></div><button id="npl" aria-label="Like"></button></div>
 <div class="ctl"><div class="btns"><button id="shuf" aria-label="Shuffle">⇄</button><button id="prev" aria-label="Previous">⏮</button><button id="play" class="pl"></button><button id="next" aria-label="Next">⏭</button><button id="rep" aria-label="Repeat">↻</button></div><div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div></div>
 <div class="right"><button id="lyr" aria-label="Lyrics">🎤</button><button id="que" aria-label="All songs">☰♪</button><span aria-hidden="true">🔈</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div></footer>`);
+window.addEventListener("hashchange", () => {
+  if (page !== "home") return;
+  const h = location.hash.slice(1) || "home";
+  document.querySelectorAll("nav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    const key = href.includes("#") ? href.split("#")[1] : href === "index.html" ? "home" : "";
+    a.classList.toggle("on", key === h);
+  });
+});
 const pref = localStorage.getItem("ak.nav");
 document.body.classList.toggle("nav-open", pref ? pref === "1" : innerWidth > 860);
 $("menu").onclick = () => localStorage.setItem("ak.nav", document.body.classList.toggle("nav-open") ? "1" : "0");
