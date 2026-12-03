@@ -116,25 +116,30 @@
 }
 
 .about p {
-    max-width:620px;
     line-height:1.5;
-    margin:0 0 14px 40px;
+    margin:0 40px 14px 40px;
 }
 
-.about h3{
+.about h3 {
     margin:24px 0 10px 40px;
 }
 
-.artistbox {
-    text-align:center;
-}
-
 .artistbox h3 {
-    margin:28px 0 12px;
+    margin:28px 0 12px 40px;
 }
 
 .artistbox p {
-    margin:10px auto 0;
+    margin:10px 80px 0 80px;
+}
+
+.artistbox p:first-of-type {
+    text-align:center;
+    margin:10px 0 0;
+}
+
+#t-contact {
+    margin-left:80px;
+    margin-right:80px;
 }
 
 .artist {
@@ -146,8 +151,7 @@
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:8px;
-    margin:0 0 20px 40px;
-    max-width:520px;
+    margin:0 80px 20px 80px;
 }
 
 @media(max-width:860px){
@@ -171,11 +175,13 @@
         border-left:0;
         padding-left:0;
     }
-    .about p,.about h3 {
+        .about p,.about h3,.artistbox p,#t-contact {
         margin-left:0;
+        margin-right:0;
     }
     .connect {
         margin-left:0;
+        margin-right:0;
         grid-template-columns:repeat(2,1fr);
     }
 }

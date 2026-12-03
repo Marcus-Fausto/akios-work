@@ -167,8 +167,7 @@ body {
 }
 
 .blk {
-    margin:0 0 14px 40px;
-    max-width:640px;
+    margin:0 40px 14px 40px;
     padding-bottom:34px;
     line-height:1.5;
     white-space:pre-line;
@@ -193,9 +192,19 @@ body {
     margin:20px 0 8px 40px;
 }
 
+.about h3 ~ .blk {
+    margin-left:80px;
+    margin-right:80px;
+}
+
 .artist {
     width:min(320px,100%);
     margin:0 auto 8px;
+}
+
+.aname {
+    text-align:center;
+    margin:0 0 12px;
 }
 
 
@@ -404,8 +413,9 @@ td .ib {
         border-left:0;
         padding-left:0;
     }
-    .blk,.about h3 {
+    .blk,.about h3,.about h3 ~ .blk {
         margin-left:0;
+        margin-right:0;
     }
     .fhead {
         flex-direction:column;

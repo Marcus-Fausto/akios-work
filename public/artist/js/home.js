@@ -16,7 +16,7 @@ function render() {
   <section class="sec" id="favorites"><h2>Favorites</h2>${t3.map((s, n) => `<div class="t3"><b>Top ${n + 1}</b><a class="mini" href="song-form.html?id=${s.id}">${art(s)}<span><b>${esc(s.title)}</b><small>${fmt(s.dur)} • ${esc(alb(s.album).name)}</small></span><span class="go">♥ ${num(s.likes || 0)} likes</span></a></div>`).join("")}</section>
   <section class="sec cols" id="announcements"><div><div class="head2"><h2>Announcements</h2><button class="edit" data-e="new" data-type="Announcement">＋ Post</button></div>${AN.map(post).join("") || '<p class="empty">No announcements yet.</p>'}</div>
   <div id="news"><div class="head2"><h2>News</h2><button class="edit" data-e="new" data-type="News">＋ Post</button></div><div class="cols2">${NW.map(post).join("") || '<p class="empty">No news yet.</p>'}</div></div></section>
-  <section class="sec about" id="about"><h2>About</h2>${blk("about")}<h3>About the Artist</h3><div class="ph pic artist">PLACEHOLDER</div>${blk("bio")}<h3>Connect</h3>${blk("connect")}<h3>Contact</h3>${blk("contact")}</section>`;
+  <section class="sec about" id="about"><h2>About</h2>${blk("about")}<h3>About the Artist</h3><div class="ph pic artist">PLACEHOLDER</div><p class="aname"><b>AKIO</b></p>${blk("bio")}<h3>Connect</h3>${blk("connect")}<h3>Contact</h3>${blk("contact")}</section>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-e]"); if (!b) return; const k = b.dataset.e;
