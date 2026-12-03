@@ -64,6 +64,7 @@ header {
     font:600 2rem "Source Serif 4",Georgia,serif;
 }
 
+
 .brand img {
     width:44px;
     height:44px;
@@ -133,7 +134,11 @@ nav a {
     border-radius:8px;
 }
 
-nav a:hover,nav a.on {
+nav a:hover {
+    background:rgba(61,126,255,.10);
+}
+
+nav a.on {
     background:rgba(61,126,255,.22);
     font-weight:600;
 }
