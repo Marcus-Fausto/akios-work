@@ -70,6 +70,7 @@ $("npl").onclick = async () => {
   changed();
 };
 $("lyr").onclick = () => { if (cur()) location.href = "song.html?id=" + cur().id };
+document.querySelector(".np").onclick = (e) => { if (e.target.closest("#npl")) return; if (cur()) location.href = "song.html?id=" + cur().id };
 $("que").onclick = () => location.href = "songs.html";
 const navout = $("navout"); if (navout) navout.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST" }); location.href = "index.html" };
 if (cur()) load(S.i, true); else bar();

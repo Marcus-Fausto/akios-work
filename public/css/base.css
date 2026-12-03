@@ -372,8 +372,13 @@ footer {
     display:flex;
     gap:10px;
     align-items:center;
-    min-width:0
+    min-width:0;
+    cursor:pointer;
 }
+
+#npl { 
+    cursor:pointer;
+ }
 
 .np .ph {
     width:48px;
@@ -384,7 +389,7 @@ footer {
 
 .np div{
     min-width:0;
-    line-height:1.2
+    line-height:1.2;
 }
 
 .np b,.np small {
