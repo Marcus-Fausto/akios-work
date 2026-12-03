@@ -1,7 +1,7 @@
-/* All Songs page. ?view=favorites shows liked songs, ?q=text filters. */
+/* All Songs page. ?view=liked shows liked songs, ?q=text filters. */
 import { $, P, S, rows, song, album, SONGS, me, loginNext } from "./app.js";
 
-const fav = P.get("view") === "favorites", term = (P.get("q") || "").toLowerCase();
+const fav = P.get("view") === "liked", term = (P.get("q") || "").toLowerCase();
 const items = () => (fav ? S.liked.map(song).filter(Boolean) : SONGS).filter((s) => (s.title + album(s.album).name).toLowerCase().includes(term));
 const ctx = items;
 window.ctx = ctx;
