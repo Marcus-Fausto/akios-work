@@ -1,9 +1,8 @@
 /* Account & Settings. Password change goes to the backend; display prefs stay local. */
 import { $, ls, ME } from "./artist.js";
 
-$("em").value = ME.email; $("ap").value = ls("ak.apple") || ""; $("lang").value = ls("ak.lang") || "English";
+$("em").value = ME.email; $("ap").value = ls("ak.apple") || "";
 $("ap").onchange = () => ls("ak.apple", $("ap").value);
-$("lang").onchange = () => ls("ak.lang", $("lang").value);
 $("chg").onclick = async () => { const m = $("pmsg");
   if (!$("cp").value) return (m.textContent = "Enter your current password.");
   if ($("np").value.length < 8) return (m.textContent = "New password must be at least 8 characters.");
