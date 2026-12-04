@@ -471,6 +471,33 @@ nav a,.card .meta,tr.song td{
     transition:background-color .15s;
 }
 
+.sitefoot {
+    margin:0 6vw;
+    max-width:calc(1280px - 12vw);
+    padding:24px 0 32px;
+    border-top:1px solid #3a4660;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    color:var(--mute);
+    font-size:.9rem;
+}
+
+.sitefoot a {
+    color:var(--mute);
+    text-decoration:none;
+    margin-right:18px;
+}
+
+.sitefoot a:hover {
+    color:#eef2f9;
+}
+
+body.nav-open .sitefoot {
+    margin-right:calc(6vw + 210px);
+}
+
 @media(max-width:860px){
     body.nav-open main,main {
         padding:16px;
@@ -497,6 +524,9 @@ nav a,.card .meta,tr.song td{
         height:112px;
         padding:8px 14px;
         gap:2px;
+    }
+    .sitefoot,body.nav-open .sitefoot {
+        margin:0 16px;
     }
     .right {
         display:none;

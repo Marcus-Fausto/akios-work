@@ -50,6 +50,16 @@ const NAV = [["account.html", "account", "◔", "Account & Settings"], ["home.ht
 document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="home.html"><img src="/logo.svg" alt="">AKIOSTIC</a>
 <form class="search" action="songs.html"><input name="q" type="search" placeholder="Search your songs" aria-label="Search"><button aria-label="Search">${IC.search}</button></form><button id="menu" aria-label="Menu">☰</button></header>
 <nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
+document.querySelector("main")?.insertAdjacentHTML("afterend", `
+  <div class="sitefoot">
+    <div class="sf-links">
+      <a href="home.html">Home</a>
+      <a href="albums.html">Edit Albums</a>
+      <a href="songs.html">Edit Songs</a>
+      <a href="account.html">Account</a>
+    </div>
+    <small>© ${new Date().getFullYear()} AKIOSTIC · Artist Domain</small>
+  </div>`);
 window.addEventListener("hashchange", () => {
   if (page !== "home") return;
   const h = location.hash.slice(1) || "home";
