@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,16 +14,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "AKIOSTIC",
   description: "AKIOSTIC: the music of AKIO.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  keywords: ["AKIO", "AKIOSTIC", "music"],
+  authors: [{ name: "AKIO" }],
   icons: {
     icon: "/logo.svg",
   },
   openGraph: {
     title: "AKIOSTIC",
     description: "AKIOSTIC: the music of AKIO.",
-    url: "https://akiositic.com",
-    siteName: "Z.ai",
+    siteName: "AKIOSTIC",
     type: "website",
   },
   twitter: {
@@ -46,7 +43,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
-        <Toaster />
       </body>
     </html>
   );
