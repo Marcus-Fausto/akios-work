@@ -391,6 +391,76 @@ td .ib {
     padding:2px 8px;
 }
 
+.nt {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:#1b2436;
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+    text-decoration:none;
+}
+
+.nt:hover {
+    background:#223052;
+}
+
+.nt .dot {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    margin-top:6px;
+    flex:none;
+}
+
+.nt.new .dot {
+    background:#3d7eff;
+}
+
+.nt p {
+    margin:4px 0;
+    color:#c7d0e2;
+}
+
+.nt small {
+    color:#93a0b8;
+}
+
+.wait {
+    color:#ffb454;
+}
+
+.nth {
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap: 16px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+.nth h1 {
+    margin:0;
+}
+
+#readall {
+    font-size:.9rem;
+    padding:8px 14px;
+    background:#24304a;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+#readall:hover:not(:disabled) {
+    background:#2f3f60;
+}
+
+#readall:disabled {
+    opacity:.5;
+    cursor:default;
+}
+
 @media(max-width:860px) {
     .top,.cols,.cols2 {
         grid-template-columns:1fr;

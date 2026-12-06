@@ -175,6 +175,40 @@
     color:var(--mute);
     font-size:.7rem;}
 
+.rrep {
+    background:#1b2436;
+    border-left:3px solid #4a5a7a;
+    padding:6px 10px;
+    margin:8px 0 0 16px;
+    border-radius:4px;
+}
+
+.rrep.art {
+    border-left-color:#3d7eff;
+}
+
+.rbox {
+    margin:8px 0 0 16px;
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+.rbox textarea {
+    flex:1;
+    min-width:200px;
+}
+
+.rx {
+    color:#93a0b8;
+    margin-left:4px;
+}
+
+.rv.hl {
+    outline:2px solid #3d7eff;
+}
+
 @media(max-width:860px) {
     .sp {
         grid-template-columns:1fr;

@@ -20,6 +20,7 @@ const IC = { search: icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.
 const page = document.body.dataset.page, hash = location.hash.slice(1);
 const here = page === "songs" && P.get("view") === "liked" ? "liked" : page === "album" ? "albums" : page === "song" ? "songs" : page === "home" && hash ? hash : page;
 const NAV = [["index.html", "home", "⌂", "Home"], ["albums.html", "albums", "▤", "Albums"], ["songs.html", "songs", "♫", "Songs"], ["songs.html?view=liked", "liked", "♥", "Liked Songs"], 0, ["index.html#discover", "discover", "◎", "Discover"], ["index.html#favorites", "favorites", "♡", "Favorites"], ["index.html#announcements", "announcements", IC.megaphone, "Announcements"], ["index.html#news", "news", "▦", "News"], ["index.html#about", "about", "ⓘ", "About"], 0,
+  ...(me && me.role === "ARTIST" ? [["artist/home.html", "artist", "✎", "Artist Domain"]] : []),
   me ? ["logout", "logout", "⇥", "Log out (" + esc(me.username) + ")"] : ["login.html", "login", "➜", "Log in / Sign up"]];
 document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="index.html"><img src="/logo.svg" alt="">AKIOSTIC</a>
 <form class="search" action="songs.html"><input name="q" type="search" placeholder="Search songs and albums" aria-label="Search"><button aria-label="Search">${IC.search}</button></form><button id="menu" aria-label="Menu">☰</button></header>
