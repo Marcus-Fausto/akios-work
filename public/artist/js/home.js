@@ -12,7 +12,23 @@ function render() {
   $("app").innerHTML = `<div class="top"><div class="who"><h2>Who is AKIO?</h2><div class="ph pic"><img src="/images/akio.png" alt="AKIO"></div><p class="cap">An anonymous artist creating music freely and without limits.</p>
   <h2 class="gap">Newest Upload</h2><b>Latest Song</b>${ls_ ? `<a class="mini" href="song-form.html?id=${ls_.id}">${art(ls_)}<span><b>${esc(ls_.title)}</b><small>Song • ${esc(alb(ls_.album).name)}</small></span></a>` : ""}
   <b>Latest Album</b>${la ? `<a class="mini" href="album-form.html?id=${la.id}">${art(la)}<span><b>${esc(la.name)}</b><small>Album • ${la.date}</small></span></a>` : ""}</div>
-  <div class="up"><h2>Upload Album</h2><a class="tile" href="album-form.html"><div class="ph pic"><img src="/images/akio.png" alt="AKIO"></div><span>New album</span></a><h2>Upload Songs</h2><a class="tile" href="song-form.html"><div class="ph sq">PLACEHOLDER</div><span>New song</span></a></div></div>
+  <div class="up">
+    <div class="upi">
+      <h2>Upload Album</h2>
+        <a class="tile" href="album-form.html">
+          <div class="ph pic"><img src="/images/akio.png" alt="AKIO"></div>
+          <span>New album</span>
+        </a>
+    </div>
+    <div class="upi">
+      <h2>Upload Songs</h2>
+        <a class="tile" href="song-form.html">
+          <div class="ph sq">PLACEHOLDER</div>
+          <span>New song</span>
+        </a>
+      </div>
+    </div>
+  </div>
   <section class="sec" id="favorites"><h2>Favorites</h2>${t3.map((s, n) => `<div class="t3"><b>Top ${n + 1}</b><a class="mini" href="song-form.html?id=${s.id}">${art(s)}<span><b>${esc(s.title)}</b><small>${fmt(s.dur)} • ${esc(alb(s.album).name)}</small></span><span class="go">♥ ${num(s.likes || 0)} likes</span></a></div>`).join("")}</section>
   <section class="sec cols" id="announcements"><div><div class="head2"><h2>Announcements</h2><button class="edit" data-e="new" data-type="Announcement">＋ Post</button></div>${AN.map(post).join("") || '<p class="empty">No announcements yet.</p>'}</div>
   <div id="news"><div class="head2"><h2>News</h2><button class="edit" data-e="new" data-type="News">＋ Post</button></div><div class="cols2">${NW.map(post).join("") || '<p class="empty">No news yet.</p>'}</div></div></section>

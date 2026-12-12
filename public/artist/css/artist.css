@@ -28,11 +28,15 @@ body {
 
 .up {
     display:grid;
-    gap:8px;
+    grid-template-columns:repeat(auto-fill,minmax(200px,235px));
+    gap:24px;
     align-content:start;
-    max-width:200px;
     border-left:1px solid #3a4660;
     padding-left:36px;
+}
+
+.upi h2 {
+    margin-bottom:12px;
 }
 
 .tile {
