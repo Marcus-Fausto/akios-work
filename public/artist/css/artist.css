@@ -40,6 +40,14 @@ body {
     text-decoration:none;
     text-align:center;
     margin-bottom:14px;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--row);
+    transition:transform .15s;
+}
+
+.tile:hover {
+    transform:translateY(-3px);
 }
 
 .tile .ph {
@@ -59,7 +67,7 @@ body {
 .tile span {
     display:block;
     background:var(--row);
-    padding:4px;
+    padding:8px 10px;
     font-weight:700;
 }
 
