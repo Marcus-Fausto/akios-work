@@ -320,8 +320,9 @@ textarea {
 
 .panel .plus select {
     text-align:center;
-    background:#223052;
+    background:#141b2c;
     border:1px solid #3a4660;
+    border-radius:6px;
     padding:10px;
 }
 
@@ -459,6 +460,10 @@ td .ib {
 #readall:disabled {
     opacity:.5;
     cursor:default;
+}
+
+nav {
+    bottom:10px;
 }
 
 @media(max-width:860px) {

@@ -112,9 +112,9 @@ nav {
     display:none;
     position:fixed;
     top:72px;
+    bottom:84px;
     right:10px;
     width:190px;
-    max-height:calc(100vh - 160px);
     overflow:auto;
     background:var(--panel);
     border-radius:12px;
@@ -163,7 +163,7 @@ nav i svg {
 
 main {
     padding:20px 6vw 40px;
-    max-width:1280px;
+    max-width:1700px;
     min-height:70vh;
 }
 
@@ -226,13 +226,21 @@ h2 {
 
 .grid {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
+    grid-template-columns:repeat(4,1fr);
+    gap: 36px;
 }
 
 .card {
     display:block;
     text-decoration:none;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--row);
+    transition:transform .15s;
+}
+
+.card:hover {
+    transform:translateY(-3px);
 }
 
 .card .meta {
@@ -244,7 +252,7 @@ h2 {
 
 .card .meta>div:first-child {
     flex:1;
-    padding:3px 4px;
+    padding:8px 10px;
     min-width:0;
 }
 
@@ -257,7 +265,7 @@ h2 {
 
 .card .sc {
     border-left:1px solid #3a4660;
-    padding:2px 8px;
+    padding:6px 12px;
     text-align:center;
     font-weight:800;
     font-size:1.1rem;
