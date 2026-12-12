@@ -28,8 +28,8 @@ body {
 
 .up {
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(200px,235px));
-    gap:24px;
+    grid-template-columns:repeat(auto-fill,235px);
+    gap:45px;
     align-content:start;
     border-left:1px solid #3a4660;
     padding-left:36px;
@@ -37,13 +37,14 @@ body {
 
 .upi h2 {
     margin-bottom:12px;
+    font-size:1.6rem;
 }
 
 .tile {
     display:block;
     text-decoration:none;
     text-align:center;
-    margin-bottom:14px;
+    margin-bottom:0;
     border-radius:12px;
     overflow:hidden;
     background:var(--row);
