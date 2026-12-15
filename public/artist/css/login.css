@@ -131,12 +131,6 @@ button {
     min-height:1em;
 }
 
-.fine {
-    margin-top:36px;
-    font-size:.7rem;
-    color:#93a0b8;
-}
-
 :focus-visible {
     outline:2px solid #3d7eff;
     outline-offset:2px;

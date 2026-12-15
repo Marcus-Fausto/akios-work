@@ -1,5 +1,6 @@
 /* Song Upload / Song Editing (?id= to edit, ?album= to preselect an album). */
 import { $, P, C, commit, nid, today, esc, art, readImg } from "./artist.js";
+import { ask } from "/js/dialog.js";
 
 const id = +P.get("id") || 0, S0 = C.songs.find((s) => s.id === id), ed = !!S0, cur = ed ? { ...S0 } : { cover: "", album: +P.get("album") || 0, dur: 180, likes: 0 };
 $("h").textContent = ed ? "Song Editing" : "Song Upload";
@@ -18,5 +19,5 @@ $("f").onsubmit = (e) => {
   Object.assign(s, cur, { title: $("name").value.trim(), genre: $("genre").value.trim(), desc: $("desc").value.trim(), album: +$("album").value, lyrics: $("lyrics").value, src: $("src").value.trim() });
   commit(); location.href = "songs.html";
 };
-$("del").onclick = () => { if (confirm("Delete this song? Its likes and reviews go with it.")) { C.songs = C.songs.filter((s) => s.id !== id); commit(); location.href = "songs.html" } };
+$("del").onclick = async () => { if (await ask("Delete this song? Its likes and reviews go with it.", { ok: "Delete", danger: true })) { C.songs = C.songs.filter((s) => s.id !== id); await commit(); location.href = "songs.html" } };
 pic();

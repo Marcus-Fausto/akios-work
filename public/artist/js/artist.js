@@ -1,3 +1,5 @@
+import { tell } from "/js/dialog.js";
+
 /* Artist Domain shared: backend auth guard, content store, header + side panel, helpers, dialog. */
 const P = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
 const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };

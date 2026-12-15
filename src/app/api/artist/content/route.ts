@@ -18,7 +18,7 @@ export async function GET() {
 
   const [albums, songs, news, settings] = await Promise.all([
     db.album.findMany({ orderBy: { id: "asc" } }),
-    db.song.findMany({ orderBy: { id: "asc" } }),
+    db.song.findMany({ orderBy: { id: "asc" }, include: { _count: { select: { likesFrom: true } } } }),
     db.newsPost.findMany({ orderBy: { id: "asc" } }),
     db.setting.findMany(),
   ]);
@@ -27,7 +27,7 @@ export async function GET() {
 
   return json({
     albums,
-    songs: songs.map((s) => ({ ...s, album: s.albumId ?? 0, albumId: undefined })),
+    songs: songs.map(({ _count, ...s }) => ({ ...s, likes: s.likes + _count.likesFrom, album: s.albumId ?? 0, albumId: undefined })),
     news,
     site,
   });
