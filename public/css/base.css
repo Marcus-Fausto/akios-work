@@ -420,6 +420,21 @@ footer {
     font-size:.7rem;
 }
 
+#npl {
+    font-size:1.7rem;
+    line-height:1;
+    padding:0 4px;
+    transition:transform .15s, color .15s;
+}
+
+#npl:hover {
+    transform:scale(1.15);
+}
+
+#npl.liked {
+    color:#ff4d5e;
+}
+
 .ctl {
     display:flex;
     flex-direction:column;

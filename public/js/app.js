@@ -24,7 +24,7 @@ const NAV = [["index.html", "home", "⌂", "Home"], ["albums.html", "albums", "�
   me ? ["logout", "logout", "⇥", "Log out (" + esc(me.username) + ")"] : ["login.html", "login", "➜", "Log in / Sign up"]];
 document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="index.html"><img src="/logo.svg" alt="">AKIOSTIC</a>
 <form class="search" action="songs.html"><input name="q" type="search" placeholder="Search songs and albums" aria-label="Search"><button aria-label="Search">${IC.search}</button></form><button id="menu" aria-label="Menu">☰</button></header>
-<nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" ${n[1] === "logout" ? 'id="navout"' : ""} class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
+<nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" ${n[1] === "logout" ? 'id="navout"' : ""} data-k="${n[1]}" class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
 document.body.insertAdjacentHTML("beforeend", `<footer><div class="np"><div class="ph" id="npc"></div><div><b id="npt"></b><small id="npa"></small></div><button id="npl" aria-label="Like"></button></div>
 <div class="ctl"><div class="btns"><button id="shuf" aria-label="Shuffle">⇄</button><button id="prev" aria-label="Previous">⏮</button><button id="play" class="pl"></button><button id="next" aria-label="Next">⏭</button><button id="rep" aria-label="Repeat">↻</button></div><div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div></div>
 <div class="right"><button id="lyr" aria-label="Lyrics">🎤</button><button id="que" aria-label="All songs">☰♪</button><span aria-hidden="true">🔈</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div></footer>`);
@@ -60,6 +60,7 @@ function bar() {
   $("npc").innerHTML = s && s.cover ? `<img src="${s.cover}" alt="">` : "";
   $("play").textContent = S.on ? "❚❚" : "▶"; $("play").setAttribute("aria-label", S.on ? "Pause" : "Play");
   $("dur").textContent = s ? fmt(s.dur) : "0:00"; $("npl").textContent = l ? "♥" : "♡";
+  $("npl").classList.toggle("liked", !!l);
   $("shuf").classList.toggle("on", S.shuf); $("rep").classList.toggle("on", S.rep);
 }
 function tick() { const s = cur(); if (!s) return; $("cur").textContent = fmt(S.pos); $("seek").value = Math.round(S.pos / s.dur * 1000) }
@@ -89,9 +90,9 @@ $("npl").onclick = async () => {
   const d = await toggleLike(s); if (d.auth) return requireAuth();
   changed();
 };
-$("lyr").onclick = () => { if (cur()) location.href = "song.html?id=" + cur().id };
-document.querySelector(".np").onclick = (e) => { if (e.target.closest("#npl")) return; if (cur()) location.href = "song.html?id=" + cur().id };
-$("que").onclick = () => location.href = "songs.html";
+$("lyr").onclick = () => { if (cur()) go("song.html?id=" + cur().id) };
+document.querySelector(".np").onclick = (e) => { if (e.target.closest("#npl")) return; if (cur()) go("song.html?id=" + cur().id) };
+$("que").onclick = () => go("songs.html");
 const navout = $("navout"); if (navout) navout.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST" }); location.href = "index.html" };
 if (cur()) load(S.i, true); else bar();
 
@@ -103,9 +104,70 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("change", (e) => {
   if (e.target.id === "sort") { S.sort = e.target.value; changed() }
-  if (e.target.id === "pick" && e.target.value) location.href = "album.html?id=" + e.target.value;
+  if (e.target.id === "pick" && e.target.value) go("album.html?id=" + e.target.value);
 });
 document.addEventListener("keydown", (e) => {
   const r = e.target.closest && e.target.closest("tr[data-s]"); if (r && e.key === "Enter") start(+r.dataset.s);
   if (e.code === "Space" && !/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)) { e.preventDefault(); $("play").click() }
+});
+
+/* ---- keep the music playing: switch pages without reloading ---- */
+const SHELL_PAGES = /(^|\/)(index|albums|album|songs|song)\.html$/;
+const SKIP_CSS = /base\.css|fonts\.googleapis/;
+const pageCss = (d) => [...d.querySelectorAll('link[rel="stylesheet"]')].filter((l) => !SKIP_CSS.test(l.getAttribute("href")));
+const pageKey = () => {
+  const page = document.body.dataset.page, hash = location.hash.slice(1);
+  return page === "songs" && P.get("view") === "liked" ? "liked" : page === "album" ? "albums" : page === "song" ? "songs" : page === "home" && hash ? hash : page;
+};
+let at = location.pathname + location.search, navId = 0;
+
+async function go(url, push = true) {
+  const u = new URL(url, location.href);
+  if (u.origin !== location.origin || !SHELL_PAGES.test(u.pathname)) { location.href = u.href; return; }
+  try {
+    const html = await fetch(u.href, { cache: "no-store" }).then((r) => r.text());
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const main = doc.querySelector("main"), script = doc.querySelector('script[type="module"]');
+    if (!main || !script) throw new Error("not a player page");
+
+    /* load the new page's stylesheet first, drop the old one after the swap */
+    const old = pageCss(document), want = pageCss(doc).map((l) => l.getAttribute("href"));
+    await Promise.all(want.filter((h) => !old.some((l) => l.getAttribute("href") === h)).map((h) => new Promise((ok) => {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = h; l.onload = l.onerror = ok;
+      document.head.appendChild(l);
+    })));
+
+    if (push) history.pushState(null, "", u.href);
+    at = u.pathname + u.search;
+    [...P.keys()].forEach((k) => P.delete(k));
+    u.searchParams.forEach((v, k) => P.append(k, v));
+    document.title = doc.title;
+    document.body.dataset.page = doc.body.dataset.page;
+    document.querySelector("main").replaceWith(main);
+    old.filter((l) => !want.includes(l.getAttribute("href"))).forEach((l) => l.remove());
+    window.render = window.ctx = undefined;
+    document.querySelectorAll("nav a[data-k]").forEach((a) => a.classList.toggle("on", a.dataset.k === pageKey()));
+    scrollTo(0, 0);
+    await import(new URL(script.getAttribute("src"), u.href).href + "?n=" + ++navId);
+  } catch (err) {
+    location.href = u.href;
+  }
+}
+
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest("a[href]");
+  if (!a || a.target || a.hasAttribute("download")) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || !SHELL_PAGES.test(u.pathname)) return;
+  if (u.hash && u.pathname + u.search === at) return;
+  e.preventDefault();
+  go(u.href);
+});
+addEventListener("popstate", () => { if (location.pathname + location.search !== at) go(location.href, false); });
+document.addEventListener("submit", (e) => {
+  if (!e.target.matches("form.search")) return;
+  e.preventDefault();
+  go("songs.html?" + new URLSearchParams(new FormData(e.target)));
 });
