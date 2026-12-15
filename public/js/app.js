@@ -171,3 +171,48 @@ document.addEventListener("submit", (e) => {
   e.preventDefault();
   go("songs.html?" + new URLSearchParams(new FormData(e.target)));
 });
+
+/* ---- search suggestions: same look as the other dropdowns ---- */
+const sbox = document.querySelector(".search input");
+const sugg = document.createElement("div");
+sugg.className = "sugg";
+sugg.hidden = true;
+sbox.parentElement.appendChild(sugg);
+sbox.setAttribute("autocomplete", "off");
+
+const recent = () => { try { return JSON.parse(localStorage.getItem("ak.recent")) || []; } catch { return []; } };
+const remember = (q) => {
+  q = q.trim();
+  if (!q) return;
+  localStorage.setItem("ak.recent", JSON.stringify([q, ...recent().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5)));
+};
+
+function showSugg() {
+  const q = sbox.value.trim().toLowerCase();
+  let html = "";
+  if (!q) {
+    const r = recent();
+    if (r.length) html = `<h4>Recent searches</h4>` + r.map((t) => `<div class="si" data-go="songs.html?q=${encodeURIComponent(t)}">${esc(t)}</div>`).join("");
+  } else {
+    const songs = SONGS.filter((s) => s.title.toLowerCase().includes(q)).slice(0, 4).map((s) => `<div class="si" data-go="song.html?id=${s.id}">${esc(s.title)}<small>Song</small></div>`);
+    const albums = ALBUMS.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 3).map((a) => `<div class="si" data-go="album.html?id=${a.id}">${esc(a.name)}<small>Album</small></div>`);
+    html = [...songs, ...albums].join("");
+  }
+  sugg.innerHTML = html;
+  sugg.hidden = !html;
+}
+
+sbox.addEventListener("focus", showSugg);
+sbox.addEventListener("input", showSugg);
+sbox.addEventListener("keydown", (e) => { if (e.key === "Escape") { sugg.hidden = true; sbox.blur(); } });
+sbox.form.addEventListener("submit", () => { remember(sbox.value); sugg.hidden = true; });
+sugg.addEventListener("mousedown", (e) => {
+  const it = e.target.closest(".si");
+  if (!it) return;
+  e.preventDefault();
+  remember(it.firstChild.textContent);
+  sugg.hidden = true;
+  sbox.blur();
+  go(it.dataset.go);
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".search")) sugg.hidden = true; });
