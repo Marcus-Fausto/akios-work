@@ -51,7 +51,7 @@ async function reviewsTab() {
   $("body").onclick = async (e) => {
     const x = e.target.closest("[data-rx]");
     if (x) {
-      if (!confirm("Delete this reply?")) return;
+      if (!(await ask("Delete this reply?", { ok: "Delete", danger: true }))) return;
       const r = await fetch(`/api/reviews/${x.dataset.rv}/reply?replyId=${x.dataset.rx}`, { method: "DELETE" });
       if (r.ok) reviewsTab();
       return;
@@ -82,7 +82,7 @@ async function reviewsTab() {
   };
   const del = $("rdel");
   if (del && own) del.onclick = async () => {
-    if (!confirm("Delete your review?")) return;
+    if (!(await ask("Delete your review?", { ok: "Delete", danger: true }))) return;
     const r = await fetch(`/api/reviews/${own.id}`, { method: "DELETE" });
     if (r.ok) reviewsTab(); else $("rmsg").textContent = "Could not delete the review.";
   };
