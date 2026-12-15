@@ -8,8 +8,28 @@ $("name").value = cur.name || ""; $("genre").value = cur.genre || ""; $("desc").
 $("del").hidden = !ed; if (ed) { $("newsong").hidden = false; $("newsong").href = "song-form.html?album=" + id }
 const pic = () => $("cv").innerHTML = art(cur);
 function list() {
-  $("songs").innerHTML = `<table><thead><tr><th>#</th><th>Title</th><th>Date Released</th><th>Time</th><th></th></tr></thead><tbody>${ids.map((sid, n) => { const s = C.songs.find((x) => x.id === sid); return `<tr><td>${n + 1}</td><td><div class="tt">${art(s)}<b>${esc(s.title)}</b></div></td><td>${s.date}</td><td>${fmt(s.dur)}</td><td><button type="button" class="ib" data-rm="${sid}" aria-label="Remove from album">⊘</button></td></tr>` }).join("")}</tbody></table>`;
-  $("add").innerHTML = `<option value="">＋ Add a song</option>` + C.songs.filter((s) => !ids.includes(s.id)).map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("");
+  const rows = ids.map((sid, n) => {
+    const s = C.songs.find((x) => x.id === sid);
+    return `<tr>
+      <td>${n + 1}</td>
+      <td><div class="tt">${art(s)}<b>${esc(s.title)}</b></div></td>
+      <td>${s.date}</td>
+      <td>${fmt(s.dur)}</td>
+      <td>
+        <a class="ib" href="song-form.html?id=${sid}">✎ Edit</a>
+        <button type="button" class="ib" data-rm="${sid}" aria-label="Remove from album">⊘</button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  $("songs").innerHTML = `<table>
+    <thead><tr><th>#</th><th>Title</th><th>Date Released</th><th>Time</th><th></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+
+  $("add").innerHTML = `<option value="">＋ Add a song</option>`
+    + C.songs.filter((s) => !ids.includes(s.id))
+        .map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("");
 }
 $("cv").onclick = () => $("cov").click(); $("cv").onkeydown = (e) => e.key === "Enter" && $("cov").click();
 $("cov").onchange = (e) => e.target.files[0] && readImg(e.target.files[0], (d) => { cur.cover = d; pic() });

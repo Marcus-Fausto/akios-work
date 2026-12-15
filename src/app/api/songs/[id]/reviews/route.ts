@@ -11,7 +11,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const rows = await db.review.findMany({
     where: { songId },
     orderBy: { createdAt: "desc" },
-    include: { user: { select: { username: true } } },
+    include: {
+      user: { select: { username: true } },
+      replies: {
+        orderBy: { createdAt: "asc" },
+        include: { user: { select: { username: true, role: true } } },
+      },
+    },
   });
   return json({
     count: rows.length,
@@ -23,6 +29,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       createdAt: r.createdAt,
       username: r.user.username,
       mine: !!me && me.id === r.userId,
+      replies: r.replies.map((p) => ({
+        id: p.id,
+        text: p.text,
+        createdAt: p.createdAt,
+        username: p.user.username,
+        byArtist: p.user.role === "ARTIST",
+      })),
     })),
   });
 }
