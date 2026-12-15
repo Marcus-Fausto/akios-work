@@ -527,17 +527,30 @@ body.nav-open .sitefoot {
     .grid {
         grid-template-columns:repeat(2,1fr);
     }
-    footer {
-        grid-template-columns:1fr;
+        footer {
+        grid-template-columns:1fr auto;
         height:112px;
         padding:8px 14px;
-        gap:2px;
+        gap:2px 10px;
+    }
+    .ctl {
+        grid-column:1 / -1;
+        grid-row:2;
     }
     .sitefoot,body.nav-open .sitefoot {
         margin:0 16px;
     }
     .right {
-        display:none;
+        grid-column:2;
+        grid-row:1;
+        display:flex;
+        gap:10px;
+    }
+    .right input {
+        max-width:70px;
+    }
+    nav {
+        bottom:120px;
     }
     body {
         padding-bottom:120px;
