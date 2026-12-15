@@ -16,14 +16,14 @@ function render() {
     <div class="upi">
       <h2>Upload Album</h2>
         <a class="tile" href="album-form.html">
-          <div class="ph pic"><img src="/images/akio.png" alt="AKIO"></div>
+          <div class="ph pic"><img src="/images/add_album.png" alt="New album"></div>
           <span>New album</span>
         </a>
     </div>
     <div class="upi">
       <h2>Upload Songs</h2>
         <a class="tile" href="song-form.html">
-          <div class="ph sq">PLACEHOLDER</div>
+          <div class="ph sq"><img src="/images/add_song.png" alt="New song"></div>
           <span>New song</span>
         </a>
       </div>
