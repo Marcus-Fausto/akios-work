@@ -16,7 +16,7 @@ export const requireAuth = () => { location.href = loginNext(); };
 /* ---- shell ---- */
 /* Monochrome stroke icons so the search + announcement symbols match the other sidebar glyphs. */
 const icon = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC = { search: icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'), megaphone: icon('<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>') };
+const IC = { mic: icon('<circle cx="16" cy="7" r="5"/><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/>'), vol: icon('<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'), search: icon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'), megaphone: icon('<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>') };
 const page = document.body.dataset.page, hash = location.hash.slice(1);
 const here = page === "songs" && P.get("view") === "liked" ? "liked" : page === "album" ? "albums" : page === "song" ? "songs" : page === "home" && hash ? hash : page;
 const NAV = [["index.html", "home", "⌂", "Home"], ["albums.html", "albums", "▤", "Albums"], ["songs.html", "songs", "♫", "Songs"], ["songs.html?view=liked", "liked", "♥", "Liked Songs"], 0, ["index.html#discover", "discover", "◎", "Discover"], ["index.html#favorites", "favorites", "♡", "Favorites"], ["index.html#announcements", "announcements", IC.megaphone, "Announcements"], ["index.html#news", "news", "▦", "News"], ["index.html#about", "about", "ⓘ", "About"], 0,
@@ -27,7 +27,7 @@ document.body.insertAdjacentHTML("afterbegin", `<header><a class="brand" href="i
 <nav aria-label="Main">${NAV.map((n) => n ? `<a href="${n[0]}" ${n[1] === "logout" ? 'id="navout"' : ""} data-k="${n[1]}" class="${n[1] === here ? "on" : ""}"><i>${n[2]}</i>${n[3]}</a>` : "<hr>").join("")}</nav>`);
 document.body.insertAdjacentHTML("beforeend", `<footer><div class="np"><div class="ph" id="npc"></div><div><b id="npt"></b><small id="npa"></small></div><button id="npl" aria-label="Like"></button></div>
 <div class="ctl"><div class="btns"><button id="shuf" aria-label="Shuffle">⇄</button><button id="prev" aria-label="Previous">⏮</button><button id="play" class="pl"></button><button id="next" aria-label="Next">⏭</button><button id="rep" aria-label="Repeat">↻</button></div><div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div></div>
-<div class="right"><button id="lyr" aria-label="Lyrics">🎤</button><button id="que" aria-label="All songs">☰♪</button><span aria-hidden="true">🔈</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div></footer>`);
+<div class="right"><button id="lyr" aria-label="Lyrics">${IC.mic}</button><button id="que" aria-label="All songs">☰♪</button><span aria-hidden="true">${IC.vol}</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div></footer>`);
 document.querySelector("main").insertAdjacentHTML("afterend", `
   <div class="sitefoot">
     <div class="sf-links">

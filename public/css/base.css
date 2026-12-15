@@ -490,6 +490,17 @@ input[type=range] {
     max-width:100px;
 }
 
+.right svg {
+    width:1.5rem;
+    height:1.5rem;
+    display:block;
+}
+
+.right button {
+    display:flex;
+    align-items:center;
+}
+
 nav a,.card .meta,tr.song td{
     transition:background-color .15s;
 }
