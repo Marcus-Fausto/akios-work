@@ -1,5 +1,6 @@
 /* Song page: ?id= picks the song, ?tab=reviews opens Reviews. Reviews live on the backend. */
 import { $, P, art, fmt, album, esc, me, loginNext, SONGS } from "./app.js";
+import { ask } from "/js/dialog.js";
 
 const T = SONGS.find((s) => s.id === +P.get("id")) || SONGS[0], AL = album(T.album), tab = P.get("tab") === "reviews" ? "reviews" : "lyrics";
 const ctx = () => SONGS.filter((s) => s.album === AL.id);

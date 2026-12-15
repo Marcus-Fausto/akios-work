@@ -1,5 +1,6 @@
 /* Album Upload / Album Editing (?id= for editing). Songs are added from existing songs; upload new ones on the song page. */
 import { $, P, C, commit, nid, today, esc, art, fmt, readImg } from "./artist.js";
+import { ask } from "/js/dialog.js";
 
 const id = +P.get("id") || 0, A = C.albums.find((a) => a.id === id), ed = !!A, cur = ed ? { ...A } : { cover: "" };
 let ids = ed ? C.songs.filter((s) => s.album === id).map((s) => s.id) : [];
@@ -43,5 +44,5 @@ $("f").onsubmit = (e) => {
   C.songs.forEach((s) => { if (ids.includes(s.id)) s.album = a.id; else if (s.album === a.id) s.album = 0 });
   commit(); location.href = "albums.html";
 };
-$("del").onclick = () => { if (confirm("Delete this album? Its songs are kept as singles.")) { C.songs.forEach((s) => { if (s.album === id) s.album = 0 }); C.albums = C.albums.filter((a) => a.id !== id); commit(); location.href = "albums.html" } };
+$("del").onclick = async () => { if (await ask("Delete this album? Its songs are kept as singles.", { ok: "Delete", danger: true })) { C.songs.forEach((s) => { if (s.album === id) s.album = 0 }); C.albums = C.albums.filter((a) => a.id !== id); await commit(); location.href = "albums.html" } };
 pic(); list();
