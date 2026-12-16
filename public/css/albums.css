@@ -6,7 +6,8 @@
 .rank {
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:10px;margin-bottom:28px;
+    gap:36px;
+    margin-bottom:36px;
 }
 
 @media(max-width:860px){
@@ -17,13 +18,16 @@
 
 .rank>div {
     display:flex;
-    gap:8px;
+    gap:18px;
     align-items:flex-start;
 }
 
 .rank>div>b {
     font-size:2.6rem;
     line-height:1;
+    width:2.2rem;
+    flex:none;
+    text-align:center;
 }
 
 .rank .card {
