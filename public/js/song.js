@@ -9,8 +9,9 @@ document.title = T.title + " – Akiostic";
 const when = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
 function shell() {
-  $("side").innerHTML = `${art(AL)}<h3>${AL.name}</h3>` + ctx().map((x) => `<a href="song.html?id=${x.id}&tab=${tab}" class="${x.id === T.id ? "on" : ""}"><span>${x.title}</span><span>${fmt(x.dur)}</span></a>`).join("");
+  $("side").innerHTML = `${art(AL)}<h3>${AL.name}</h3>` + ctx().map((x) => `<a href="song.html?id=${x.id}&tab=${tab}" data-play="${x.id}" class="${x.id === T.id ? "on" : ""}"><span>${x.title}</span><span>${fmt(x.dur)}</span></a>`).join("");
   $("tabs").innerHTML = ["lyrics", "reviews"].map((k) => `<a href="song.html?id=${T.id}&tab=${k}" class="${k === tab ? "on" : ""}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("");
+  $("side").onclick = (e) => { const a = e.target.closest("a[data-play]"); if (a && window.startSong) window.startSong(+a.dataset.play); };
 }
 
 function lyricsTab() {
