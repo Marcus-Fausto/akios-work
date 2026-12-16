@@ -91,7 +91,12 @@ $("npl").onclick = async () => {
   const d = await toggleLike(s); if (d.auth) return requireAuth();
   changed();
 };
-$("lyr").onclick = () => { if (cur()) go("song.html?id=" + cur().id) };
+$("lyr").onclick = () => {
+  const s = cur();
+  if (!s) return;
+  const onIt = document.body.dataset.page === "song" && +P.get("id") === s.id;
+  go(onIt ? (s.album ? "album.html?id=" + s.album : "songs.html") : "song.html?id=" + s.id);
+};
 document.querySelector(".np").onclick = (e) => { if (e.target.closest("#npl")) return; if (cur()) go("song.html?id=" + cur().id) };
 $("que").onclick = () => go("songs.html");
 const navout = $("navout"); if (navout) navout.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST" }); location.href = "index.html" };
