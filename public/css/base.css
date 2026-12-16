@@ -310,7 +310,8 @@ h2 {
 
 .card .sc {
     border-left:1px solid #3a4660;
-    padding:6px 12px;
+    padding:2px 8px;
+    min-width:48px;
     text-align:center;
     font-weight:800;
     font-size:1.1rem;
