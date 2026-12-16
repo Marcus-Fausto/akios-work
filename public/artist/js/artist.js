@@ -12,7 +12,7 @@ if (!ME || ME.role !== "ARTIST") { location.replace("login.html"); throw new Err
 let C;
 try {
   C = await fetch("/api/artist/content", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() });
-} catch (e) { alert("Could not load your content from the backend: " + e.message); throw e }
+} catch (e) { tell("Could not load your content from the backend: " + e.message); throw e }
 
 /* Persist the whole content store (albums, songs, news, site) to the backend. */
 const commit = async () => {
@@ -22,7 +22,7 @@ const commit = async () => {
       body: JSON.stringify({ albums: C.albums, songs: C.songs, news: C.news, site: C.site }),
     });
     if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.error || "HTTP " + r.status) }
-  } catch (e) { alert("Saving to the backend failed: " + e.message) }
+  } catch (e) { tell("Saving to the backend failed: " + e.message) }
 };
 
 const nid = (l) => l.reduce((m, x) => Math.max(m, x.id), 0) + 1;

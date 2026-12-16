@@ -103,6 +103,51 @@ header {
     height:16px;
 }
 
+.sugg {
+    position:absolute;
+    top:40px;
+    left:0;
+    right:0;
+    background:#141b2c;
+    border:1px solid #3a4660;
+    border-radius:8px;
+    padding:6px;
+    z-index:40;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.sugg[hidden] {
+    display:none;
+}
+
+.sugg h4 {
+    margin:6px 8px 4px;
+    font-size:.75rem;
+    font-weight:600;
+    color:#93a0b8;
+}
+
+.sugg .si {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:8px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.sugg .si:hover {
+    background:#1a67d2;
+}
+
+.sugg small {
+    color:#93a0b8;
+}
+
+.sugg .si:hover small {
+    color:#fff;
+}
+
 #menu {
     font-size:1.6rem;
     line-height:1;
@@ -265,7 +310,8 @@ h2 {
 
 .card .sc {
     border-left:1px solid #3a4660;
-    padding:6px 12px;
+    padding:2px 8px;
+    min-width:48px;
     text-align:center;
     font-weight:800;
     font-size:1.1rem;

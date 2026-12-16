@@ -8,12 +8,28 @@ export async function GET() {
   const me = await currentUser();
   const liked = new Set(await likedSongIds(me?.id ?? null));
 
-  const [albums, songs, news, settings] = await Promise.all([
+  const [albums, songs, news, settings, ratings] = await Promise.all([
     db.album.findMany({ orderBy: { id: "asc" } }),
     db.song.findMany({ orderBy: { id: "asc" }, include: { _count: { select: { likesFrom: true } } } }),
     db.newsPost.findMany({ orderBy: { id: "asc" } }),
     db.setting.findMany(),
+    db.review.findMany({ select: { rating: true, song: { select: { albumId: true } } } }),
   ]);
+
+  // Album rating = average of every rating given to the album's songs (0 = no ratings yet).
+  const sums = new Map<number, { total: number; n: number }>();
+  for (const r of ratings) {
+    const id = r.song.albumId;
+    if (id == null) continue;
+    const t = sums.get(id) ?? { total: 0, n: 0 };
+    t.total += r.rating;
+    t.n += 1;
+    sums.set(id, t);
+  }
+  const albumScore = (id: number) => {
+    const t = sums.get(id);
+    return t ? Math.round((t.total / t.n) * 10) / 10 : 0;
+  };
 
   const site: Record<string, string> = {};
   for (const s of settings) site[s.key] = s.value;
@@ -24,7 +40,7 @@ export async function GET() {
       name: escHtml(a.name),
       genre: escHtml(a.genre),
       date: a.date,
-      score: a.score,
+      score: albumScore(a.id),
       desc: escHtml(a.desc),
       cover: a.cover,
     })),

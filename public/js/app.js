@@ -9,7 +9,7 @@ const card = (a) => `<a class="card" href="album.html?id=${a.id}"><div class="sq
 const sortAlbums = () => [...ALBUMS].sort((a, b) => (S.sort === "name" ? a.name.localeCompare(b.name) : S.sort === "date" ? a.date.localeCompare(b.date) : a.score - b.score) * S.dir);
 const tools = () => `<div class="tools"><label>Album: <select id="pick"><option value="">Select an album</option>${ALBUMS.map((a) => `<option value="${a.id}">${a.name}</option>`).join("")}</select></label><span>Sort: <select id="sort">${["score", "date", "name"].map((k) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${k[0].toUpperCase() + k.slice(1)}</option>`).join("")}</select> <button id="dir" aria-label="Toggle sort direction">${S.dir > 0 ? "↑" : "↓"}</button></span></div>`;
 const rows = (l) => l.length ? `<table><thead><tr><th>#</th><th>Title</th><th class="th-d">Date Released</th><th>Likes</th><th>Time</th></tr></thead><tbody>${l.map((s, n) => `<tr class="song ${S.q[S.i] === s.id ? "now" : ""}" tabindex="0" data-s="${s.id}"><td>${S.q[S.i] === s.id && S.on ? "♪" : n + 1}</td><td><div class="tt">${art(s)}<span><a href="song.html?id=${s.id}"><b>${s.title}</b></a><small>${album(s.album).name}</small></span></div></td><td class="td-d">${s.date}</td><td>${num(likes(s))} likes</td><td>${fmt(s.dur)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nothing here yet.</p>`;
-export { art, card, sortAlbums, tools, rows };
+export { art, card, sortAlbums, tools, rows, start };
 /* Log in first, then come back to this page. */
 export const requireAuth = () => { location.href = loginNext(); };
 
@@ -77,6 +77,7 @@ function next(auto) {
   if (n >= S.q.length) { if (auto) return pause(); n = 0 } load(n); play();
 }
 function start(id) { S.q = (typeof window.ctx === "function" ? window.ctx() : SONGS).map((s) => s.id); if (!S.q.includes(id)) S.q = SONGS.map((s) => s.id); load(S.q.indexOf(id)); play() }
+window.startSong = start;
 audio.ontimeupdate = () => { S.pos = audio.currentTime; tick() }; audio.onended = () => next(true);
 $("play").onclick = () => S.i < 0 ? start(SONGS[0].id) : S.on ? pause() : play();
 $("next").onclick = () => next(false);
@@ -90,7 +91,12 @@ $("npl").onclick = async () => {
   const d = await toggleLike(s); if (d.auth) return requireAuth();
   changed();
 };
-$("lyr").onclick = () => { if (cur()) go("song.html?id=" + cur().id) };
+$("lyr").onclick = () => {
+  const s = cur();
+  if (!s) return;
+  const onIt = document.body.dataset.page === "song" && +P.get("id") === s.id;
+  go(onIt ? (s.album ? "album.html?id=" + s.album : "songs.html") : "song.html?id=" + s.id);
+};
 document.querySelector(".np").onclick = (e) => { if (e.target.closest("#npl")) return; if (cur()) go("song.html?id=" + cur().id) };
 $("que").onclick = () => go("songs.html");
 const navout = $("navout"); if (navout) navout.onclick = async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST" }); location.href = "index.html" };
@@ -171,3 +177,48 @@ document.addEventListener("submit", (e) => {
   e.preventDefault();
   go("songs.html?" + new URLSearchParams(new FormData(e.target)));
 });
+
+/* ---- search suggestions: same look as the other dropdowns ---- */
+const sbox = document.querySelector(".search input");
+const sugg = document.createElement("div");
+sugg.className = "sugg";
+sugg.hidden = true;
+sbox.parentElement.appendChild(sugg);
+sbox.setAttribute("autocomplete", "off");
+
+const recent = () => { try { return JSON.parse(localStorage.getItem("ak.recent")) || []; } catch { return []; } };
+const remember = (q) => {
+  q = q.trim();
+  if (!q) return;
+  localStorage.setItem("ak.recent", JSON.stringify([q, ...recent().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5)));
+};
+
+function showSugg() {
+  const q = sbox.value.trim().toLowerCase();
+  let html = "";
+  if (!q) {
+    const r = recent();
+    if (r.length) html = `<h4>Recent searches</h4>` + r.map((t) => `<div class="si" data-go="songs.html?q=${encodeURIComponent(t)}">${esc(t)}</div>`).join("");
+  } else {
+    const songs = SONGS.filter((s) => s.title.toLowerCase().includes(q)).slice(0, 4).map((s) => `<div class="si" data-go="song.html?id=${s.id}">${esc(s.title)}<small>Song</small></div>`);
+    const albums = ALBUMS.filter((a) => a.name.toLowerCase().includes(q)).slice(0, 3).map((a) => `<div class="si" data-go="album.html?id=${a.id}">${esc(a.name)}<small>Album</small></div>`);
+    html = [...songs, ...albums].join("");
+  }
+  sugg.innerHTML = html;
+  sugg.hidden = !html;
+}
+
+sbox.addEventListener("focus", showSugg);
+sbox.addEventListener("input", showSugg);
+sbox.addEventListener("keydown", (e) => { if (e.key === "Escape") { sugg.hidden = true; sbox.blur(); } });
+sbox.form.addEventListener("submit", () => { remember(sbox.value); sugg.hidden = true; });
+sugg.addEventListener("mousedown", (e) => {
+  const it = e.target.closest(".si");
+  if (!it) return;
+  e.preventDefault();
+  remember(it.firstChild.textContent);
+  sugg.hidden = true;
+  sbox.blur();
+  go(it.dataset.go);
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".search")) sugg.hidden = true; });
